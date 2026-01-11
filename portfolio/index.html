@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S Karthikeyan | Cyberpunk AR/VR Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --cyan:#00fff7;
+  --pink:#ff00d4;
+  --purple:#7c00ff;
+  --dark:#05010d;
+  --panel:#0b0220;
+  --text:#eaeaff;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top,rgba(124,0,255,.15),transparent),
+    radial-gradient(circle at bottom,rgba(0,255,247,.12),transparent),
+    #05010d;
+  color:var(--text);
+  line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.02) 1px, transparent 1px, transparent 3px);
+  pointer-events:none;
+}
+
+/* Rotating Frame Logic (No photo color shift) */
+.profile-frame {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.profile-frame::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: conic-gradient(var(--cyan), var(--purple), var(--pink), var(--cyan));
+  animation: rotateFrame 4s linear infinite;
+}
+
+.profile-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: var(--dark);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.profile-frame img {
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  filter: none !important;
+}
+
+@keyframes rotateFrame {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+header h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:3.5rem;
+  letter-spacing:4px;
+  text-shadow:0 0 15px var(--cyan);
+}
+
+header p{
+  color:var(--muted);
+  margin-top:10px;
+  font-size:1.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ===== NAV ===== */
+nav{margin-top:40px;}
+nav a{
+  font-family:'Orbitron',sans-serif;
+  text-decoration:none;
+  margin:0 18px;
+  color:var(--cyan);
+  font-size: 0.85rem;
+  position:relative;
+  transition: 0.3s;
+}
+nav a:hover { color: var(--pink); text-shadow: 0 0 10px var(--pink); }
+
+/* ===== SECTION ===== */
+.section{
+  max-width:1150px;
+  margin:120px auto;
+  padding:60px;
+  background:linear-gradient(180deg,#0b0220,#05010d);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;
+  box-shadow: 0 0 25px rgba(124,0,255,.25), inset 0 0 40px rgba(0,255,247,.05);
+}
+
+h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:2.2rem;
+  margin-bottom:40px;
+  color:var(--cyan);
+  text-shadow:0 0 10px var(--cyan);
+  display:flex;
+  align-items:center; gap:15px;
+}
+
+/* ===== ABOUT ===== */
+.about-grid{ display:grid; grid-template-columns:2fr 1fr; gap:50px; }
+.about-text p{margin-bottom:1.5rem; font-size: 1.1rem; color: #cbd5e1;}
+.about-stats{ background: rgba(0,0,0,0.4); border: 1px solid var(--pink); padding:30px; border-radius: 10px; }
+.stat-item{margin-bottom:20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;}
+.stat-item strong{ display:block; font-size:.75rem; color:var(--pink); text-transform:uppercase; }
+
+/* ===== SKILLS ===== */
+.skills-grid{ display:flex; flex-wrap:wrap; gap:14px; }
+.skills-grid span{ padding:10px 22px; border:1px solid var(--cyan); border-radius:5px; color:var(--cyan); font-weight:600; font-family: 'Orbitron', sans-serif; background: rgba(0, 255, 247, 0.05); transition: 0.3s; }
+.skills-grid span:hover{ background:var(--cyan); color:#000; box-shadow:0 0 20px var(--cyan); transform: translateY(-3px); }
+
+/* ===== CARDS ===== */
+.grid-container{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:30px; }
+.card{ background: rgba(11, 2, 32, 0.5); padding:35px; border:1px solid rgba(255,255,255,.1); border-radius:18px; transition: 0.4s; }
+.card:hover{ border-color: var(--cyan); box-shadow: 0 0 30px rgba(0, 255, 247, 0.2); transform:translateY(-12px); }
+.tag{ font-size:.65rem; padding:4px 12px; background:rgba(255, 0, 212, 0.2); color:var(--pink); border: 1px solid var(--pink); border-radius:4px; font-weight:700; margin-right:6px; text-transform: uppercase; }
+.btn-link{ display:inline-flex; gap:8px; margin-top:18px; text-decoration:none; color:var(--cyan); font-weight:700; transition: 0.3s; }
+
+/* ===== CHATBOT UI ===== */
+#bot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  font-family: 'Inter', sans-serif;
+}
+
+#bot-window {
+  width: 350px;
+  height: 450px;
+  background: rgba(11, 2, 32, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--cyan);
+  border-radius: 15px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 0 30px rgba(0, 255, 247, 0.3);
+  margin-bottom: 15px;
+}
+
+.bot-header {
+  background: var(--cyan);
+  color: #000;
+  padding: 12px 15px;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+#chat-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg { padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; max-width: 80%; }
+.bot-msg { background: rgba(0, 255, 247, 0.1); align-self: flex-start; border-left: 3px solid var(--cyan); }
+.user-msg { background: var(--purple); align-self: flex-end; color: #fff; }
+
+.bot-input {
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  gap: 10px;
+}
+
+.bot-input input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--muted);
+  border-radius: 5px;
+  color: #fff;
+  padding: 8px;
+  outline: none;
+}
+
+.bot-input input:focus { border-color: var(--cyan); }
+
+#bot-trigger {
+  width: 60px;
+  height: 60px;
+  background: var(--cyan);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--cyan);
+  float: right;
+}
+
+#bot-trigger i { color: #000; font-size: 1.5rem; }
+
+/* ===== FOOTER ===== */
+footer{ text-align:center; padding:100px 20px; background:#030108; border-top: 1px solid rgba(255,255,255,0.05); }
+
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;}
+  header h1{font-size:2.4rem;}
+  #bot-window { width: calc(100vw - 40px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="bot-container">
+    <div id="bot-window">
+        <div class="bot-header">
+            <span>NEURAL_LINK v1.0</span>
+            <i class="fas fa-times" onclick="toggleBot()" style="cursor:pointer"></i>
+        </div>
+        <div id="chat-content">
+            <div class="msg bot-msg">System Online. I am the portfolio assistant. Ask me about SK's skills, projects, or how to contact him.</div>
+        </div>
+        <div class="bot-input">
+            <input type="text" id="user-query" placeholder="Enter query..." onkeypress="handleChat(event)">
+            <button onclick="processChat()" style="background:var(--cyan); border:none; padding: 5px 10px; border-radius:4px; cursor:pointer"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <div id="bot-trigger" onclick="toggleBot()">
+        <i class="fas fa-robot"></i>
+    </div>
+</div>
+
+<header>
+  <div class="profile-frame">
+    <img src="kar.png" alt="S Karthikeyan">
+  </div>
+  <h1 data-aos="zoom-in">S KARTHIKEYAN</h1>
+  <p data-aos="fade-up">Cyberpunk AR/VR Architect | Metaverse Engineer</p>
+    <p data-aos="fade-up">National engineering college,kovilpatti| CSE department</p>
+
+  <nav>
+    <a href="#about">// ABOUT</a>
+    <a href="#skills">// SKILLS</a>
+    <a href="#projects">// PROJECTS</a>
+    <a href="#certs">// CERTS</a>
+  </nav>
+</header>
+
+<section id="about" class="section" data-aos="fade-up">
+<h2><i class="fas fa-user-secret"></i> About Me</h2>
+<div class="about-grid">
+<div class="about-text">
+<p>I am a highly motivated <b>Computer Science Engineer</b> with a specialized focus on <b>Augmented Reality (AR), Virtual Reality (VR), and the evolving Metaverse ecosystem</b>.</p>
+<p>My core mission is to bridge the gap between physical reality and digital immersion. I specialize in developing <b>Spatial User Experiences</b> optimized for standalone and web-based XR platforms.</p>
+<p>With a deep understanding of <b>3D Math and Real-time Rendering</b>, I craft environments where data meets imagination. Whether it's enterprise XR solutions or gamified virtual worlds, I build with a futuristic mindset.</p>
+</div>
+<div class="about-stats">
+<div class="stat-item"><strong>Current_Specialization</strong> <span>B.E Computer Science (AR/VR)</span></div>
+<div class="stat-item"><strong>Core_Focus</strong> <span>Spatial Computing & WebXR</span></div>
+<div class="stat-item"><strong>Current_Location</strong> <span>Tamil Nadu, India</span></div>
+<div class="stat-item"><strong>Direct_Comms</strong> <span>karthikeyanbharathi005@gmail.com</span></div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="section" data-aos="fade-up">
+<h2><i class="fas fa-bolt"></i> Technical Skills</h2>
+<div class="skills-grid">
+<span>Unity 3D</span><span>C# (Scripting)</span><span>WebXR / A-Frame</span><span>Blender (3D Modeling)</span>
+<span>Three.js</span><span>React.js</span><span>Node.js</span>
+<span>Java</span><span>C++</span><span>MySQL</span><span>MongoDB</span><span>Git / GitHub</span>
+</div>
+</section>
+
+<section id="projects" class="section" data-aos="fade-up">
+<h2><i class="fas fa-gamepad"></i> Work Experience</h2>
+<div class="grid-container">
+<div class="card">
+<h3>Real Estate Management System</h3>
+<p>A high-fidelity virtual real estate explorer built with React, Node.js, and MongoDB.
+Enables immersive 360° property walkthroughs for spatial inspection.</p>
+<a href="https://build-pro.onrender.com/" target="_blank" class="btn-link">Live demo <i class="fas fa-external-link-alt"></i></a>
+<div><span class="tag">MERN Stack</span><span class="tag">Spatial UI</span><span class="tag">WebXR</span></div>
+</div>
+<div class="card">
+<h3>Staff Attendance Management System</h3>
+<p>An advanced institutional security module. Engineered a high-reliability Staff Attendance System utilizing Java and secure MySQL protocols.</p>
+<div><span class="tag">JAVA</span><span class="tag">SQL</span><span class="tag">Security</span></div>
+</div>
+<div class="card">
+<h3>Hospital Management System</h3>
+<p>A mission-critical Hospital Management System built in C++. Optimized for low-latency patient data retrieval using efficient algorithms.</p>
+<div><span class="tag">C++</span><span class="tag">Data Structures</span><span class="tag">Backend</span></div>
+</div>
+</div>
+</section>
+
+<section id="certs" class="section" data-aos="fade-up">
+<h2><i class="fas fa-certificate"></i> Training & Certifications</h2>
+<div class="grid-container">
+<div class="card">
+<h4>CodeSoft Internship</h4>
+<p>Validation of advanced software development and full-stack integration skills.</p>
+<a href="k1.png" target="_blank" class="btn-link">VIEW <i class="fas fa-external-link-alt"></i></a>
+</div>
+<div class="card">
+<h4>Blender 3D Modeling</h4>
+<p>Certified proficiency in mesh topology, texturing, and lighting for real-time engines.</p>
+<a href="k2.png" target="_blank" class="btn-link">VIEW <i class="fas fa-external-link-alt"></i></a>
+</div>
+<div class="card">
+<h4>NPTEL Internet of Things</h4>
+<p>Advanced certification in sensor networks and smart-system architecture.</p>
+<a href="k3.png" target="_blank" class="btn-link">VIEW <i class="fas fa-external-link-alt"></i></a>
+</div>
+</div>
+</section>
+
+<footer>
+<span class="footer-logo">SK//METAVERSE_ARCHITECT</span>
+<p>SYSTEM STATUS: ONLINE // EST 2024</p>
+<div class="social-links">
+<a href="https://github.com/Karthikeyan033" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://www.linkedin.com/in/karthikeyan-s-ab4952349" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+<p style="font-size: 0.7rem; color: var(--muted);">&copy; 2024 S KARTHIKEYAN. ALL RIGHTS RESERVED. TRANSMISSION COMPLETE.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:900,once:true});
+
+/* Chatbot Functions */
+function toggleBot() {
+    const win = document.getElementById('bot-window');
+    win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function handleChat(e) {
+    if (e.key === 'Enter') processChat();
+}
+
+function processChat() {
+    const input = document.getElementById('user-query');
+    const content = document.getElementById('chat-content');
+    const val = input.value.trim().toLowerCase();
+    if(!val) return;
+
+    // Add User Msg
+    content.innerHTML += `<div class="msg user-msg">${input.value}</div>`;
+    
+    let response = "I'm sorry, my neural links don't recognize that query. Try asking about 'skills', 'projects', or 'contact'.";
+    
+    if(val.includes('skill')) response = "SK is proficient in Unity 3D, C#, Blender, Three.js, React, and Node.js.";
+    if(val.includes('project')) response = "His top projects are the Real Estate XR Platform (MERN), Staff Attendance System (Java), and Hospital Management (C++).";
+    if(val.includes('contact') || val.includes('email')) response = "You can transmit an email to: karthikeyanbharathi005@gmail.com";
+    if(val.includes('who') || val.includes('about')) response = "SK is a Computer Science Engineer specializing in AR/VR and the Metaverse.";
+    if(val.includes('hi') || val.includes('hello')) response = "Hello User. Accessing portfolio data... how can I help?";
+
+    // Add Bot Msg
+    setTimeout(() => {
+        content.innerHTML += `<div class="msg bot-msg">${response}</div>`;
+        content.scrollTop = content.scrollHeight;
+    }, 500);
+
+    input.value = '';
+    content.scrollTop = content.scrollHeight;
+}
+</script>
+
+</body>
+</html>
